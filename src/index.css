@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+
+  --color-primary: #047857;
+  --color-sky: #34D399;
+  --color-emerald: #10B981;
+  --color-forest: #064E3B;
+  --color-golden: #D97706;
+  --color-orange: #EA580C;
+  --color-cream: #FFFBF0;
+  --color-charcoal: #1C1917;
+}
+
+@layer base {
+  html, body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+  }
+  
+  /* Instrument Serif is italic only per spec */
+  .font-serif {
+    font-style: italic;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-sky;
+  }
+  
+  .bg-glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  
+  .bg-glass-dark {
+    @apply bg-charcoal/80 backdrop-blur-md border border-white/10 shadow-lg;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

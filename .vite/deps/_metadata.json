@@ -1,0 +1,56 @@
+{
+  "hash": "d3f97e1d",
+  "configHash": "450ddf91",
+  "lockfileHash": "ba5e71b2",
+  "browserHash": "0e339f39",
+  "optimized": {
+    "@studio-freight/lenis": {
+      "src": "../../node_modules/@studio-freight/lenis/dist/lenis.mjs",
+      "file": "@studio-freight_lenis.js",
+      "fileHash": "5bdff08b",
+      "needsInterop": false
+    },
+    "framer-motion": {
+      "src": "../../node_modules/framer-motion/dist/es/index.mjs",
+      "file": "framer-motion.js",
+      "fileHash": "556e8083",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "file": "lucide-react.js",
+      "fileHash": "40a45c6b",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "eb0f6f97",
+      "needsInterop": true
+    },
+    "react-simple-maps": {
+      "src": "../../node_modules/react-simple-maps/dist/index.umd.js",
+      "file": "react-simple-maps.js",
+      "fileHash": "375509e8",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "121f5766",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "744a085a",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "rolldown-runtime-FZ4Itg2g": {
+      "file": "rolldown-runtime-FZ4Itg2g.js",
+      "isDynamicEntry": false
+    }
+  }
+}
