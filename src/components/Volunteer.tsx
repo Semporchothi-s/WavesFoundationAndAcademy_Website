@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { HandHeart } from 'lucide-react';
 const Volunteer = () => (
   <section id="volunteer" className="py-32 bg-sky text-white">

@@ -40,7 +40,7 @@ const About = () => {
             transition={{ delay: 0.2 }}
             className="text-lg text-gray-600"
           >
-            The Wave Foundation Academy is dedicated to breaking the cycle of poverty by providing quality education to rural and vulnerable children, while simultaneously empowering farmers and women to build self-sustaining communities.
+            The Waves Foundation and Academy is dedicated to breaking the cycle of poverty by providing quality education to rural and vulnerable children, while simultaneously empowering farmers and women to build self-sustaining communities.
           </motion.p>
         </div>
 

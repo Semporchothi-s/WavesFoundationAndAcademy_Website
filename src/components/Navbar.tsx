@@ -36,9 +36,9 @@ const Navbar = () => {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 z-50">
             {/* The user can replace this with their actual logo in src/assets */}
-            <img src={logo} alt="Wave Foundation Academy" className="h-12 w-auto rounded-full" />
+            <img src={logo} alt="Waves Foundation and Academy" className="h-12 w-auto rounded-full" />
             <span className={`font-bold text-lg tracking-tight ${isScrolled ? 'text-white' : 'text-white drop-shadow-md'}`}>
-              Wave Foundation Academy
+              Waves Foundation and Academy
             </span>
           </a>
 

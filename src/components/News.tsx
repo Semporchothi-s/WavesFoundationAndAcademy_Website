@@ -1,4 +1,4 @@
-import React from 'react';
+
 const News = () => (
   <section id="news" className="py-24 bg-cream">
     <div className="max-w-7xl mx-auto px-6">

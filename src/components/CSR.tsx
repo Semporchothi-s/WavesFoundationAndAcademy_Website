@@ -1,4 +1,4 @@
-import React from 'react';
+
 const CSR = () => (
   <section id="csr" className="py-32 bg-white">
     <div className="max-w-7xl mx-auto px-6 text-center">
