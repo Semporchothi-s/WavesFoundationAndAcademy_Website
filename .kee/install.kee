@@ -1,0 +1,8 @@
+.version 1
+.name install
+.shell bash
+
+npm install github:Semporchothi-s/js_crm_sdk -> Installing sdk...
+npm i -> Running npm i...
+
+
