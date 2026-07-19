@@ -3,8 +3,10 @@ import photo3 from '../assets/photo2.jpeg';
 import photo4 from '../assets/pexels-ian-taylor-2156586581-37249876.jpg';
 import { motion } from 'framer-motion';
 import { ArrowRight, Play } from 'lucide-react';
+import { useCardGroupsLive } from 'firebase-section-content-sdk';
+import { useMemo } from 'react';
 
-const stories = [
+const defaultStories = [
   {
     name: 'Anjali, 12',
     village: 'Rampur, UP',
@@ -26,15 +28,54 @@ const stories = [
 ];
 
 const Students = () => {
+  const { data: cardGroups } = useCardGroupsLive();
+
+  const { title, description, stories } = useMemo(() => {
+    const group = cardGroups.find(
+      g => g.label.toLowerCase().includes('student') || g.heading.toLowerCase().includes('student')
+    );
+
+    if (group && group.cards && group.cards.length > 0) {
+      return {
+        title: group.heading || 'Student Success Stories',
+        description: group.description || 'Real stories of resilience, hope, and transformed lives. Your support makes this possible.',
+        stories: group.cards.map((card, i) => ({
+          name: card.heading || defaultStories[i % defaultStories.length].name,
+          village: card.tag || defaultStories[i % defaultStories.length].village,
+          image: card.image || defaultStories[i % defaultStories.length].image,
+          quote: card.description || defaultStories[i % defaultStories.length].quote,
+        }))
+      };
+    }
+
+    return {
+      title: 'Student Success Stories',
+      description: 'Real stories of resilience, hope, and transformed lives. Your support makes this possible.',
+      stories: defaultStories
+    };
+  }, [cardGroups]);
+
+  // Highlight 'Success Stories' by default if title contains it
+  const renderTitle = () => {
+    if (title === 'Student Success Stories') {
+      return (
+        <>
+          Student <span className="font-serif text-sky font-normal italic">Success Stories</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section id="students" className="py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <h2 className="text-4xl md:text-5xl font-bold text-charcoal mb-4">
-            Student <span className="font-serif text-sky font-normal italic">Success Stories</span>
+            {renderTitle()}
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl">
-            Real stories of resilience, hope, and transformed lives. Your support makes this possible.
+          <p className="text-xl text-gray-600 max-w-2xl whitespace-pre-line">
+            {description}
           </p>
         </div>
         <button className="bg-sky text-white px-8 py-4 rounded-full font-medium hover:bg-primary transition-colors flex items-center gap-2 whitespace-nowrap">
@@ -76,7 +117,7 @@ const Students = () => {
                   {story.village}
                 </div>
                 <h3 className="text-3xl font-bold text-white mb-4">{story.name}</h3>
-                <p className="text-xl text-gray-200 font-serif italic leading-relaxed">
+                <p className="text-xl text-gray-200 font-serif italic leading-relaxed whitespace-pre-line">
                   {story.quote}
                 </p>
               </div>

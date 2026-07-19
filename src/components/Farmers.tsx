@@ -3,8 +3,10 @@ import photo3 from '../assets/photo4.jpeg';
 import photo4 from '../assets/pexels-swastikarora-18012463.jpg';
 import { motion } from 'framer-motion';
 import { ArrowRight, Leaf } from 'lucide-react';
+import { useCardGroupsLive } from 'firebase-section-content-sdk';
+import { useMemo } from 'react';
 
-const farmers = [
+const defaultFarmers = [
   {
     name: 'Ram Singh',
     village: 'Vidarbha, MH',
@@ -29,15 +31,54 @@ const farmers = [
 ];
 
 const Farmers = () => {
+  const { data: cardGroups } = useCardGroupsLive();
+
+  const { title, description, farmers } = useMemo(() => {
+    const group = cardGroups.find(
+      g => g.label.toLowerCase().includes('farmer') || g.heading.toLowerCase().includes('farmer')
+    );
+
+    if (group && group.cards && group.cards.length > 0) {
+      return {
+        title: group.heading || 'Farmer Empowerment',
+        description: group.description || 'Building agricultural resilience through modern techniques, fair trade, and community support.',
+        farmers: group.cards.map((card, i) => ({
+          name: card.heading || defaultFarmers[i % defaultFarmers.length].name,
+          village: card.link || defaultFarmers[i % defaultFarmers.length].village, // Use link or something else for village if tag is used for impact
+          image: card.image || defaultFarmers[i % defaultFarmers.length].image,
+          quote: card.description || defaultFarmers[i % defaultFarmers.length].quote,
+          impact: card.tag || defaultFarmers[i % defaultFarmers.length].impact,
+        }))
+      };
+    }
+
+    return {
+      title: 'Farmer Empowerment',
+      description: 'Building agricultural resilience through modern techniques, fair trade, and community support.',
+      farmers: defaultFarmers
+    };
+  }, [cardGroups]);
+
+  const renderTitle = () => {
+    if (title === 'Farmer Empowerment') {
+      return (
+        <>
+          Farmer <span className="font-serif text-emerald font-normal italic">Empowerment</span>
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <section id="farmers" className="py-32 bg-cream overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <h2 className="text-4xl md:text-5xl font-bold text-charcoal mb-4">
-            Farmer <span className="font-serif text-emerald font-normal italic">Empowerment</span>
+            {renderTitle()}
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl">
-            Building agricultural resilience through modern techniques, fair trade, and community support.
+          <p className="text-xl text-gray-600 max-w-2xl whitespace-pre-line">
+            {description}
           </p>
         </div>
         <button className="bg-emerald text-white px-8 py-4 rounded-full font-medium hover:bg-forest transition-colors flex items-center gap-2 whitespace-nowrap">
@@ -71,7 +112,7 @@ const Farmers = () => {
               </div>
               <h3 className="text-3xl font-bold text-charcoal mb-2">{farmer.name}</h3>
               <p className="text-gray-500 font-medium mb-6">{farmer.village}</p>
-              <p className="text-xl text-gray-600 font-serif italic leading-relaxed">
+              <p className="text-xl text-gray-600 font-serif italic leading-relaxed whitespace-pre-line">
                 {farmer.quote}
               </p>
             </div>

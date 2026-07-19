@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
 import AdminRoute from './components/AdminRoute';
+import './firebaseConfig';
 
 function App() {
   return (
