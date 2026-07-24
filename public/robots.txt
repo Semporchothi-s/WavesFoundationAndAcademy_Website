@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow admin portal pages from search index
+Disallow: /#/myadmin
+Disallow: /myadmin
+
+# Host & Sitemap location
+Host: https://wavesfoundationandacademy.org
+Sitemap: https://wavesfoundationandacademy.org/sitemap.xml

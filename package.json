@@ -6,7 +6,8 @@
   "homepage": "https://semporchothi-s.github.io/WavesFoundationAndAcademy_Website/",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "sitemap": "node scripts/generate-sitemap.cjs",
+    "build": "npm run sitemap && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",

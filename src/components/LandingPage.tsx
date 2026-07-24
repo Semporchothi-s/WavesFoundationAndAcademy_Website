@@ -18,6 +18,8 @@ import FAQ from './FAQ';
 // import Contact from './Contact';
 import Footer from './Footer';
 
+import SEO from './SEO';
+
 function LandingPage() {
   useEffect(() => {
     const lenis = new Lenis({
@@ -44,6 +46,7 @@ function LandingPage() {
 
   return (
     <div className="min-h-screen bg-cream text-charcoal selection:bg-primary selection:text-white">
+      <SEO />
       <Navbar />
       <main>
         <Hero />

@@ -17,7 +17,7 @@ const defaultEvents = [
 ];
 
 const News = () => {
-  const { data: events, loading } = useEventsLive();
+  const { data: events } = useEventsLive();
 
   const activeEvents = useMemo(() => {
     // Filter out inactive events
